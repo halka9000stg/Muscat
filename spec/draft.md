@@ -20,18 +20,20 @@ Muscatは、(sedやAWKなどの)データ処理用言語と(LabVIEWやLucidな�
 
 すべての句は名前空間を伴い、句を適用する場合は(句の識別子に一階層以上の名前空間を前置させた)完全修飾名によって指示される。但し、use句によって指示された句はそのソースファイルにおいて句の識別子(及びその引数)のみで適用することが出来る。またstd:core名前空間(共通の基本機能に関する標準句ライブラリ)及びstd:env名前空間(各々の仮想マシン実装固有の機能に関する標準句ライブラリ)の傘下のすべての句、及び標準句ライブラリの仕様において指定されているstd名前空間の傘下のすべての句は初期状態でuseされているものとみなされる。
 
+句は多岐に亘るので、以下にはstd:core名前空間の句うち主要なもののみを示す。その他の句は、共通の基本機能に関する標準句ライブラリの句については[標準句ライブラリ表](./draft.stdlib.md)を、サードパーティ句ライブラリについては各々のドキュメントを参照のこと。
+
 | 名称 | 完全修飾名 | 入力型 | 出力型 | 構文 | 機能説明 | 補記 |
 | --- | --- | --- | --- | --- | --- | --- |
-| expect句 | `core:rec:expect` | `record` | `record` | `expect [?<labels: list.str> ?<addr: addr>]` | 期待する |  |
-| select句 | `std:rec:select` |  `record` | `record` | `select <labels: list.str>` | 引数のリストに指定されるレコード |  |
-| where句  | `core:rec:where` |  `record` | `iter.record` | `where <addr: addr>` | レコードの |  |
-| apply句  | `core:rec:apply` |  `iter.record` | `record` | `where <addr: addr>` | レコードの |  |
-| filter句 | `core:rec:filter` |  `record` | `record` | `filter <addr: addr>` | 引数のアドレスに合致する行を抽出する。 |  |
-| store句 |  `core:reg:store` | `T` | `void` | `store <name: ident>` | レジスタファイルのテーブル上から引数の識別子 |  |
-| load句 |  `core:reg:load` | `any` | `T` | `load <name: ident>` |  |  |
-| write句 |  `core:io:write` | `T` | `void` | `write <name: ident>` | ハンドラ識別子に紐づくファイルに入力を書き込む |  |
-| read句 |  `core:io:read` | `any` | `T` | `read <name: ident>` | ハンドラ識別子に紐づくファイルから読み込んで出力する |  |
-| emit句 |  `core:flow:emit` | `T` | `U` | `emit <name: ident>` | 引数の識別子に紐づくブロックを適用する |  |
+| expect句 | `std:core:rec:expect` | `record` | `record` | `expect [?<labels: list.str> ?<addr: addr>]` | 期待する |  |
+| select句 | `std:core:rec:select` |  `record` | `record` | `select <labels: list.str>` | 引数のリストに指定されるレコード |  |
+| where句  | `std:core:rec:where` |  `record` | `iter.record` | `where <addr: addr>` | レコードの |  |
+| apply句  | `std:core:rec:apply` |  `iter.record` | `record` | `where <addr: addr>` | レコードの |  |
+| filter句 | `std:core:rec:filter` |  `record` | `record` | `filter <addr: addr>` | 引数のアドレスに合致する行を抽出する。 |  |
+| store句 |  `std:core:reg:store` | `T` | `void` | `store <name: ident>` | レジスタファイルのテーブル上から引数の識別子 |  |
+| load句 |  `std:core:reg:load` | `any` | `T` | `load <name: ident>` |  |  |
+| write句 |  `std:core:io:write` | `T` | `void` | `write <name: ident>` | ハンドラ識別子に紐づくファイルに入力を書き込む |  |
+| read句 |  `std:core:io:read` | `any` | `T` | `read <name: ident>` | ハンドラ識別子に紐づくファイルから読み込んで出力する |  |
+| emit句 |  `std:core:flow:emit` | `T` | `U` | `emit <name: ident>` | 引数の識別子に紐づくブロックを適用する |  |
 
 節(clause)はブロックを扱う写像で、主にフロー制御や関連付けを提供する。節は、節キーワードのあとに節の種類ごとに規定される零以上の引数が続き、その後に一個の節又はブロックで終結する。節が続く場合、セミコロン及び改行で区切られる。
 
